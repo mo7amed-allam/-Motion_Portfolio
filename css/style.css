@@ -1,0 +1,348 @@
+/* 1. CSS CUSTOM PROPERTIES  */
+:root, [data-bs-theme="dark"] {
+    --bs-warning       : #d4af37;
+    --bs-warning-rgb   : 212, 175, 55;
+    --bs-body-bg       : #121212;
+    --bs-body-color    : #fffff0;
+    --glass-bg-dark    : rgba(0, 31, 63, 0.3); /* Deep Blue glass */
+    --glass-border-dark: rgba(212, 175, 55, 0.2); /* Royal Gold border */
+    --accent           : #d4af37; /* Royal Gold */
+    --accent-glow      : rgba(212, 175, 55, 0.4);
+    --accent-soft      : rgba(212, 175, 55, 0.08);
+    --dark-bg          : #121212; /* Charcoal Black */
+    --deep-blue        : #001f3f; /* Deep Blue */
+    --ivory-cream      : #FFFFF0; /* Ivory Cream */
+    --dark-grey        : #333333; /* Dark Grey */
+}
+
+/* ─── 2. BASE / RESET */
+body {
+    font-family     : 'Inter', sans-serif;
+    background-color: var(--dark-bg);
+    color           : var(--ivory-cream);
+    transition      : background-color 0.4s ease, color 0.4s ease;
+    position        : relative;
+    overflow-x      : hidden;
+}
+
+/* RTL font override */
+html[dir="rtl"] body {
+    font-family: 'Cairo', sans-serif;
+}
+
+/* Ambient glow behind content */
+body::before {
+    content       : '';
+    position      : fixed;
+    top           : -50%;
+    left          : -50%;
+    width         : 200%;
+    height        : 200%;
+    background    : radial-gradient(circle at center, rgba(0, 31, 63, 0.6) 0%, rgba(18, 18, 18, 1) 60%);
+    z-index       : -1;
+    pointer-events: none;
+}
+
+/* 4. TYPOGRAPHY */
+h1, h2, h3, h4, .anton-font {
+    font-family   : 'Anton', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight   : normal;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .anton-font {
+    font-family   : 'Cairo', sans-serif;
+    font-weight   : 700;
+    letter-spacing: 0;
+}
+
+/* 5. GLASSMORPHISM UTILITY  */
+.glass {
+    background          : var(--glass-bg-dark);
+    backdrop-filter     : blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border              : 1px solid var(--glass-border-dark);
+    box-shadow          : 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 6. HOVER UTILITIES */
+.hover-lift {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform   : translateY(-8px);
+    border-color: var(--accent);
+    box-shadow  : 0 10px 40px rgba(212, 175, 55, 0.15);
+}
+
+.btn-hover {
+    transition: all 0.3s ease;
+}
+
+.btn-hover:hover {
+    transform : scale(1.05);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* ─── 7. NAVBAR ─────────────────────────────────────────────── */
+.navbar.glass {
+    position     : sticky;
+    top          : 0;
+    z-index      : 1000;
+    border-left  : none;
+    border-right : none;
+    border-top   : none;
+    border-radius: 0;
+    width        : 100%;
+    margin-left  : 0;
+    margin-right : 0;
+}
+
+.navbar > .container {
+    flex-wrap: nowrap;
+}
+
+nav img {
+    width        : 50px;
+    height       : 50px;
+    border-radius: 10%;
+    flex-shrink  : 0;
+}
+
+.navbar-brand {
+    overflow     : hidden;
+    text-overflow: ellipsis;
+    white-space  : nowrap;
+    flex-shrink  : 1;
+    min-width    : 0;
+}
+
+@media (max-width: 991.98px) {
+    nav img {
+        width : 35px;
+        height: 35px;
+    }
+    .navbar-brand {
+        font-size: 1rem !important;
+    }
+}
+
+/* ─── 8. FLOATING ICON (bottom-right) ───────────────────────── */
+.icon {
+    position     : fixed;
+    bottom       : 10px;
+    right        : 10px;
+    width        : 50px;
+    height       : 50px;
+    border-radius: 10%;
+    z-index      : 100;
+    transition   : all 0.3s ease;
+    animation    : icon-animation 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@media (max-width: 767.98px) {
+    .icon {
+        width : 32px;
+        height: 32px;
+        bottom: 5px;
+        right : 5px;
+    }
+}
+
+@keyframes icon-animation {
+    10%  { transform: translateY(-100%) rotate(360deg); }
+    100% { transform: translateY(0%) rotate(360deg) scale(1.2); }
+}
+
+/* ─── 9. SOCIAL ICON BUTTONS ────────────────────────────────── */
+.social-icons {
+    display    : flex;
+    gap        : 1rem;
+    align-items: center;
+    flex-wrap  : wrap;
+}
+
+.social-icon-btn {
+    display        : inline-flex;
+    align-items    : center;
+    justify-content: center;
+    width          : 48px;
+    height         : 48px;
+    border-radius  : 50%;
+    font-size      : 1.3rem;
+    border         : 2px solid rgba(212, 175, 55, 0.5);
+    color          : var(--accent);
+    background     : var(--accent-soft);
+    text-decoration: none;
+    transition     : all 0.3s cubic-bezier(0.4, 2, 0.55, 0.44);
+    position       : relative;
+    overflow       : hidden;
+}
+
+.social-icon-btn::before {
+    content      : '';
+    position     : absolute;
+    inset        : 0;
+    background   : var(--accent);
+    border-radius: 50%;
+    transform    : scale(0);
+    transition   : transform 0.3s cubic-bezier(0.4, 2, 0.55, 0.44);
+    z-index      : 0;
+}
+
+.social-icon-btn:hover::before {
+    transform: scale(1);
+}
+
+.social-icon-btn i {
+    position  : relative;
+    z-index   : 1;
+    transition: color 0.3s;
+}
+
+.social-icon-btn:hover i {
+    color: var(--dark-bg);
+}
+
+.social-icon-btn:hover {
+    border-color: var(--accent);
+    box-shadow  : 0 0 20px var(--accent-glow);
+    transform   : translateY(-3px) scale(1.08);
+}
+
+/* ─── 10. CERTIFICATE FRAME ─────────────────────────────────── */
+.cert-frame {
+    border: 8px solid var(--dark-grey);
+    background-color: var(--dark-bg);
+    padding: 10px;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+}
+.cert-frame:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px var(--accent-glow);
+    transform: scale(1.02);
+}
+
+/* ─── 11. TIMELINE (About Section) ─────────────────────────── */
+.timeline-item {
+    position: relative;
+}
+
+.timeline-badge {
+    width           : 14px;
+    height          : 14px;
+    background-color: var(--accent);
+    border-radius   : 50%;
+    position        : absolute;
+    left            : -8px;
+    top             : 4px;
+    box-shadow      : 0 0 10px var(--accent);
+}
+
+/* RTL timeline adjustments */
+html[dir="rtl"] .timeline-item {
+    border-left  : 2px solid var(--accent) !important;
+    border-right : 2px solid var(--accent) !important;
+    padding-left : 0 !important;
+    padding-right: 1.5rem !important;
+}
+
+html[dir="rtl"] .timeline-badge {
+    left : auto;
+    right: -8px;
+}
+
+/* ─── 12. RTL ALIGNMENT UTILITIES ────────────────────────────── */
+@media (min-width: 768px) {
+    html[dir="rtl"] .text-md-start {
+        text-align: right !important;
+    }
+    html[dir="rtl"] .text-md-end {
+        text-align: left !important;
+    }
+}
+
+html[dir="rtl"] .text-start {
+    text-align: right !important;
+}
+
+html[dir="rtl"] .text-end {
+    text-align: left !important;
+}
+
+/* ─── 13. CONTACT INFO – MOBILE FIXES ────────────────────────── */
+.contact-ltr-text {
+    direction      : ltr;
+    unicode-bidi   : plaintext;
+    overflow-wrap  : break-word;
+    word-break     : break-all;
+}
+
+#contact .glass .d-flex.align-items-center {
+    overflow-wrap: anywhere;
+    word-break   : break-word;
+}
+
+@media (max-width: 767.98px) {
+    #contact .glass .d-flex.align-items-center {
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ─── 14. FORM RTL FIXES ─────────────────────────────────────── */
+html[dir="rtl"] .form-control {
+    text-align: right;
+}
+
+html[dir="rtl"] .form-control::placeholder {
+    text-align: right;
+}
+
+html[dir="rtl"] input[type="tel"] {
+    direction: ltr;
+    text-align: right;
+}
+
+html[dir="rtl"] input[type="tel"]::placeholder {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Custom Additions */
+.text-warning {
+    color: var(--accent) !important;
+}
+.bg-warning {
+    background-color: var(--accent) !important;
+}
+.border-warning {
+    border-color: var(--accent) !important;
+}
+.btn-warning {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--dark-bg);
+}
+.btn-warning:hover {
+    background-color: #c5a059;
+    border-color: #c5a059;
+    color: var(--dark-bg);
+}
+.btn-outline-warning {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.btn-outline-warning:hover {
+    background-color: var(--accent);
+    color: var(--dark-bg);
+}
